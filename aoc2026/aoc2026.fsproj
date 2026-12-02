@@ -10,6 +10,8 @@
         <Compile Include="day01.fs"/>
         <Compile Include="day02.fs" />
         <Compile Include="Program.fs"/>
+        <Content Include="day02.txt" />
+        <Content Include="day01.txt" />
     </ItemGroup>
 
     <ItemGroup>
