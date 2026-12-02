@@ -1,0 +1,8 @@
+open aoc2026.util
+
+let useSampleInput = 0
+
+let solve () =
+    let io = aocIO
+    let inp = if useSampleInput = 1 then io.readSampleInput () else io.getInput ()
+    0
