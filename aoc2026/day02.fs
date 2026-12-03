@@ -5,14 +5,7 @@ open System.Collections.Generic
 open System.Linq
 open aoc2026.util
 
-
-type color =
-    | R = 0
-    | O = 1
-    | Y = 2
-    | G = 3
-    | B = 4
-    | V = 5
+type color = | R = 0 | O = 1 | Y = 2 | G = 3 | B = 4 | V = 5
 
 let colorValues = Enum.GetValues<color>()
 
@@ -24,10 +17,8 @@ let getDist s e =
     else
         int ((getLastColor - s) + e) + 1
 
-let pattern = ""
-
 let solve () =
-    let inp = aocIO.readInput().First()
+    let inp = aocIO.readInput() |> Seq.head
     
     let parsed: color array =
         inp
@@ -35,12 +26,10 @@ let solve () =
         |> Seq.cast<color>
         |> Seq.toArray
 
-    let ans =
+    let ans1 =
         parsed
         |> Seq.fold (fun (currPos, acc) x -> (x, (getDist currPos x + acc))) (color.R, 0)
         |> snd
-
-    printfn $"%A{ans}"
 
     let dict =
         Dictionary(
@@ -62,8 +51,13 @@ let solve () =
     let mutable cp = color.R
     let mutable totalDistance = 0
 
-    while dict.Values.Sum() > 0 do
+    Seq.initInfinite id
+    |> Seq.takeWhile(fun _ -> dict.Values.Sum() > 0)
+    |> Seq.iter(fun _ -> 
         let best = getFurthestPath cp
         dict[best.Key] <- dict[best.Key] - 1
         totalDistance <- totalDistance + best.Value
         cp <- best.Key
+    )
+        
+    printfn $"%A{(ans1, totalDistance)}"

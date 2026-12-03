@@ -4,7 +4,7 @@ open aoc2026.util
 
 let solve () =
     let inp = aocIO.readInput()
-    let cnt =
+    let cnt1 =
         inp
         |> Seq.map int
         |> Seq.countBy id
@@ -12,8 +12,6 @@ let solve () =
         |> Seq.take 3
         |> Seq.map fst
         |> Seq.fold (fun acc x -> acc * x) 1
-
-    printfn $"%A{cnt}"
 
     let cnt2 =
         inp
@@ -24,4 +22,4 @@ let solve () =
         |> Seq.map fst
         |> Seq.fold (fun acc x -> acc * x) 1
 
-    printfn $"%A{cnt2}"
+    printfn $"%A{(cnt1, cnt2)}"
