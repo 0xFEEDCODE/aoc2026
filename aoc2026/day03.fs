@@ -25,38 +25,38 @@ let solve () =
             getField y x |> isTree
         else
             false
+            
+    let addOffset (y,x) (yO,xO) = (y+yO, x+xO)
     
     let findSquares y x considerRotations =
-        let squareFinder() =
-            let mutable nSquaresFound = 0
-            let incrFound() =
-                nSquaresFound <- nSquaresFound + 1
+        let p1 = (y,x)
+        
+        let findSquaresCore squareLength =
+            let rec rotate rotOffset : int =
+                // p1 is the y x argument passed to findSquares - the root point
+                let p2 = addOffset p1 (squareLength, rotOffset * -1) //  0 -1
+                let p3 = addOffset p1 (rotOffset, squareLength) // +1  0
+                let p4 = addOffset p1 (squareLength+rotOffset, squareLength-rotOffset) // +1 -1
                 
-            let rec squareFinderRotation offset rotOffset incrementOffset =
-                if  isInBounds (y+offset) (x+offset) then
-                    // p1 is the y x argument passed to findSquares
-                    let p2 = (y+offset), (x-rotOffset) // 0 - 1
-                    let p3 = (y+rotOffset), (x+offset) // 1 0
-                    let p4 = (y+offset+rotOffset), (x+offset-rotOffset) // 1 -1
+                let isSquare =
+                    p2 ||> isTree && p3 ||> isTree && p4 ||> isTree
                     
-                    let isSquare = p2 ||> isTree && p3 ||> isTree && p4 ||> isTree
-                    if isSquare then
-                        incrFound()
-                    
-                    if(considerRotations && rotOffset = 0) then
-                        for rot in 1..nRows do (squareFinderRotation offset rot false)
-                        
-                    if incrementOffset = true then
-                        squareFinderRotation (offset+1) 0 true
-                    ()
-            squareFinderRotation 1 0 true
-            nSquaresFound
+                let squaresCount = (if isSquare then 1 else 0) +
+                                   if (considerRotations && rotOffset = 0) then ([ for rot in 1..nRows do rotate rot ] |> Seq.sum) else 0
+                
+                squaresCount
+                
+            rotate 0
             
-        if isTree y x then
-            squareFinder()
+        if p1 ||> isTree then
+            let res = (+) 1 |> Seq.initInfinite
+                      |> Seq.takeWhile(fun offset -> (addOffset p1 (offset, offset)) ||> isInBounds)
+                      |> Seq.map(findSquaresCore)
+                      |> Seq.sum
+            res
         else
             0
-        
+
     let mutable nSquares = 0
     let mutable nSquaresWithRotation = 0
     
@@ -67,7 +67,6 @@ let solve () =
             
             let nSquaresFoundWithRotations = findSquares y x true
             nSquaresWithRotation <- nSquaresWithRotation + nSquaresFoundWithRotations
-            
             
     printfn $"%A{(nSquares, nSquaresWithRotation)}"
     
