@@ -4,9 +4,12 @@ open aoc2026
 let sw = Stopwatch()
 
 sw.Start()
+(*
 day01.solve()
 day02.solve()
 day03.solve()
+*)
+day04.solve()
 sw.Stop()
 
 printfn $"Time taken - %A{sw.Elapsed}"
